@@ -8,8 +8,10 @@ that defines Operator-Led Software Development and coins the term.
 > agents may do the work, but the operator remains accountable for every change that is accepted into
 > the codebase. Nothing closes without the operator's verdict.
 
-The manifesto is one page, `index.html`, with `robots.txt`, `sitemap.xml`, and `404.html` supporting
-crawling and missing-page handling. No build step, no framework, no forms. Umami Cloud measures
+The manifesto is `index.html`; the practice, one complete way to run the method, is `practice.html`; the amendment log is `amendments.html`. All three use
+`style.css`, with `robots.txt`, `sitemap.xml`, and `404.html` supporting
+crawling and missing-page handling. No build step and no framework. Two small API routes back the
+support button and the comment box (see "Support and comments" below). Umami Cloud measures
 visits through the site's dedicated account. Fonts load
 from Google Fonts; everything else is in the file. Open it in a browser and you have the site.
 
@@ -24,9 +26,13 @@ XML with `https://operatorled.org/` as its only URL, and both `/missing-page-che
 `/missing/nested-page-check` return HTTP 404 with the custom page and a working home link.
 The sitemap intentionally excludes the error page and does not invent a modification date.
 
-`manifesto.md` is the same text in Markdown, for reading here, quoting, forking, and translating. The
+`manifesto.md`, `practice.md` and `amendments.md` are the same texts in Markdown, for reading here, quoting, forking, and translating. The
 page is canonical; when the text changes, both files change in the same commit. It is also served at
 [operatorled.org/manifesto.md](https://operatorled.org/manifesto.md).
+
+## The share image
+
+`og-image.png` (1200 × 630) is the preview card that LinkedIn, X and chat apps show for links to any of the three pages. It is a screenshot of `og/card.html`; the command to regenerate it is in that file.
 
 ## Deploying
 
@@ -40,17 +46,48 @@ a bad version goes live, open the Cloudflare dashboard, Workers & Pages, `operat
 attached to the project as custom domains; the `operatorled-org.pages.dev` alias serves the same
 files.
 
+## Support and comments
+
+- **"I support this"**: one click, counted; then an optional email for people who would try the way
+  of working. One support per browser, remembered in the browser only.
+- **"What do you think?"**: a private comment box with an optional email for a reply. Comments are
+  never shown on the page.
+
+How it is built: `functions/api/support.js` and `functions/api/comment.js` (Cloudflare Pages
+Functions, shared code in `lib/common.js`), a Cloudflare D1 database `olsd` with the two tables in
+`db/schema.sql`, and Cloudflare Turnstile as an invisible spam check. No names, no IP addresses stored,
+no cookies. Both widgets stay hidden if the API does not answer, so the page always works as a
+manifesto on its own.
+
+**Run it locally:**
+
+```sh
+npx wrangler@4 d1 execute olsd --local --file db/schema.sql   # once
+npx wrangler@4 pages dev --port 8788 --ip 127.0.0.1             # then open http://127.0.0.1:8788
+```
+
+`.dev.vars` (ignored by git, never deployed) holds Cloudflare's published Turnstile test keys, which
+always pass. Deploy only by pushing to `main`; a direct `wrangler pages deploy` from a laptop would
+upload `.dev.vars` too.
+
+**Going live, once:** create the database (`npx wrangler@4 d1 create olsd`) and put its id in
+`wrangler.toml`; apply `db/schema.sql` with `--remote`; create a Turnstile widget (invisible) for
+operatorled.org, put its site key in `wrangler.toml` under `[vars]`, and add its secret as
+`TURNSTILE_SECRET` in the Pages project's settings.
+
+**Reading what came in:** `npx wrangler@4 d1 execute olsd --remote --command "SELECT ..."`.
+
 ## What is in the document
 
 - The definition, and why the method exists: what changed in how software is built, and what broke.
 - Nine values, each stated as a preference between two useful things.
-- Thirteen principles, each with its own permalink (`#p1` … `#p13`) so it can be quoted directly.
-- The loop: seven states work moves through, two of which belong to the operator alone.
+- Thirteen principles, each with its own permalink (`#p1` â€¦ `#p13`) so it can be quoted directly.
+- The loop: seven phases work moves through, two of which belong to the operator alone.
 - The operating model, the structure of work, the anatomy of a proposal, and the practices the method
   deliberately rejects.
 - A short vocabulary, and the final test: the questions an operator should be able to answer at any
   moment.
-- The amendment log: every change to the document, with the observed problem that forced it, carried
+- The amendment log, on its own page (`amendments.html`): every change to the document, with the observed problem that forced it, carried
   in full and unrewritten. The log is the document's history and its evidence.
 
 ## How this document changes
@@ -66,7 +103,7 @@ it carries the four things every log entry carries:
 3. why the replacement is expected to work better;
 4. what it would say instead.
 
-Accepted changes appear as dated entries in the amendment log, on the page and in `manifesto.md`, and
+Accepted changes appear as dated entries in the amendment log, on its page and in `amendments.md`, and
 the version and date in the header and footer move with them. Rejected proposals stay visible in the issue history.
 
 ## Provenance

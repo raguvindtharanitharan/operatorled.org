@@ -1,0 +1,17 @@
+# Cloudflare Pages settings for operatorled.org, kept in the repository so they are reviewable.
+# The site still has no build step: the repository root is the site, and functions/ holds the two API routes.
+name = "operatorled-org"
+pages_build_output_dir = "."
+compatibility_date = "2026-12-01"
+
+# The support button and the comment box store their rows here (see db/schema.sql).
+# database_id is filled in once the live database is created; until then this only works locally.
+[[d1_databases]]
+binding = "DB"
+database_name = "olsd"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[vars]
+# Turnstile's public site key (not a secret). Locally, .dev.vars overrides it with Cloudflare's test key.
+TURNSTILE_SITEKEY = ""
+# TURNSTILE_SECRET is a secret: set it in the Cloudflare dashboard, never here.

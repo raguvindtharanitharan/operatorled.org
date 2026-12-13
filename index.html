@@ -9,314 +9,49 @@
 <meta name="description" content="Operator-Led Software Development: a way of building software in which a human operator sets intent, grants bounded authority to AI agents, judges the evidence, and accepts the outcome. AI agents may do the work; the operator remains accountable for every change accepted into the codebase.">
 <meta property="og:title" content="Manifesto for Operator-Led Software Development">
 <meta property="og:description" content="A human operator sets intent, grants bounded authority to AI agents, judges the evidence, and accepts the outcome. AI agents may do the work; the operator remains accountable for every change accepted into the codebase. Nothing closes without the operator's verdict.">
+<meta property="og:image" content="https://operatorled.org/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Operator-Led Software Development: coding agents now do more than anyone can follow.">
+<meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="article">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="959ef6c4-f952-4701-8b99-b215f831883c"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon.ico" sizes="32x32">
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap"></noscript>
-<style>
-  :root{
-    --paper:#f7f4ee; --card:#fffdf9; --ink:#1b1b1f; --muted:#5c5a56; --faint:#726e67;
-    --rule:#e3ded4; --rule-soft:#ece8e0; --accent:#8b2e1f; --accent-ink:#6f2418; --accent-soft:#f6e9e4;
-    --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap"></noscript>
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWork",
+  "name": "Manifesto for Operator-Led Software Development",
+  "alternateName": "OLSD manifesto",
+  "url": "https://operatorled.org/",
+  "inLanguage": "en",
+  "datePublished": "2026-09-07",
+  "dateModified": "2026-12-12",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "author": { "@type": "Person", "name": "Raguvind Tharanitharan", "url": "https://raguvind.com" },
+  "about": {
+    "@type": "DefinedTerm",
+    "name": "Operator-Led Software Development",
+    "alternateName": "OLSD",
+    "description": "A way of building software in which a human operator sets intent, grants bounded authority to AI agents, judges the evidence, and accepts the outcome. AI agents may do the work, but the operator remains accountable for every change that is accepted into the codebase."
   }
-  @media (prefers-color-scheme: dark){
-    :root:not([data-theme="light"]){
-      --paper:#15151a; --card:#1c1c22; --ink:#ece8df; --muted:#aaa59b; --faint:#8e8a82;
-      --rule:#2c2c34; --rule-soft:#232329; --accent:#e0846f; --accent-ink:#eea08f; --accent-soft:#2a1d1a;
-    }
-  }
-  *{box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  /* The bar is sticky and 54px tall; every anchor target clears it so the heading lands in view, not under it. */
-  section[id],.principle[id],#top{scroll-margin-top:70px}
-  /* Readers who ask for less motion get instant scrolling and no transitions anywhere on the page. */
-  @media (prefers-reduced-motion:reduce){
-    html{scroll-behavior:auto}
-    *,*::before,*::after{transition-duration:0s!important;animation-duration:0s!important}
-  }
-  body{margin:0;background:var(--paper);color:var(--ink);
-    font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:16px;line-height:1.7;
-    -webkit-font-smoothing:antialiased}
-  h1,h2,h3,.serif{font-family:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;font-variation-settings:"opsz" 72}
-  a{color:var(--accent-ink);text-decoration-thickness:1px;text-underline-offset:3px}
-  a:hover{color:var(--accent)}
-  .wrap{width:min(46rem,calc(100% - 2.5rem));margin:0 auto}
-
-  /* ── top bar ── */
-  .bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);
-    backdrop-filter:blur(8px);border-bottom:1px solid var(--rule)}
-  /* The bar spans wider than the reading column so brand, six links and the version chip sit on one line. */
-  .bar .wrap{width:min(72rem,calc(100% - 2.5rem));display:flex;align-items:center;justify-content:space-between;gap:1.5rem;height:54px;flex-wrap:nowrap}
-  .brand{font-family:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;font-variation-settings:"opsz" 72;font-weight:700;font-size:1.15rem;letter-spacing:-.01em;color:var(--ink);text-decoration:none;white-space:nowrap}
-  .brand b{color:var(--accent)}
-  .links{display:flex;gap:1.25rem;font-size:.8rem;font-weight:500;flex-wrap:nowrap;overflow:hidden}
-  .links a{color:var(--muted);text-decoration:none;white-space:nowrap}
-  .links a:hover{color:var(--accent)}
-  .ver{font-family:var(--mono);font-size:.7rem;color:var(--faint);white-space:nowrap}
-  @media (max-width:900px){.links a:nth-child(n+5){display:none}}
-  /* Narrow screens: the same six links, behind a "Contents" button, opening as a panel under the bar. Desktop
-     keeps the inline row; the button only exists below 720px. */
-  .contents{display:none;font:inherit;font-size:.8rem;font-weight:500;color:var(--muted);background:none;border:1px solid var(--rule);border-radius:4px;padding:.25rem .6rem;cursor:pointer;white-space:nowrap}
-  .contents:hover,.contents[aria-expanded="true"]{color:var(--accent);border-color:var(--accent)}
-  @media (max-width:720px){
-    .bar .wrap{gap:.75rem}
-    .links{display:none}
-    .contents{display:inline-block}
-    .bar.open .links{display:flex;flex-direction:column;gap:0;position:absolute;left:0;right:0;top:54px;padding:.2rem 1.25rem .6rem;background:var(--paper);border-bottom:1px solid var(--rule);overflow:visible}
-    .bar.open .links a{display:block;padding:.6rem 0;border-top:1px solid var(--rule-soft);font-size:.95rem;color:var(--ink)}
-    .bar.open .links a:first-child{border-top:0}
-  }
-
-  /* ── hero ── */
-  header.hero{padding:4.5rem 0 3.2rem;border-bottom:1px solid var(--rule)}
-  header.hero::before{content:"";display:block;width:3.25rem;height:3px;background:var(--accent);margin-bottom:1.5rem;border-radius:2px}
-  .kicker{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 1rem}
-  h1{font-size:clamp(2.4rem,5.6vw,4rem);line-height:1.04;font-weight:600;letter-spacing:-.022em;margin:0 0 1.5rem}
-  /* The question under the title, then the problem in plain sans before the serif definition answers it. The
-     question is a real heading, one step below the title in size; the h1 margin tightens so the hero does not grow. */
-  header.hero h1{margin-bottom:1rem}
-  .question{font-size:clamp(1.2rem,2.3vw,1.5rem);line-height:1.3;font-weight:500;letter-spacing:-.012em;color:var(--accent-ink);margin:0 0 .75rem}
-  .problem{font-size:1.02rem;color:var(--muted);max-width:40rem;margin:0 0 1.5rem}
-  .kicker.method{margin:0 0 .5rem}
-
-  /* ── rhythm: numbered sections, wide structural blocks, full-bleed bands ── */
-  body{counter-reset:sec}
-  section{counter-increment:sec}
-  /* Section numerals: serif, in the accent, no leading zero. Above the heading on narrow screens; hanging in the
-     left margin once there is room for it. */
-  section > h2{position:relative}
-  section > h2::before{content:counter(sec);display:block;font-family:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;font-variation-settings:"opsz" 72;font-size:1.6rem;line-height:1;font-weight:600;color:var(--accent);margin-bottom:.55rem}
-  @media (min-width:1180px){
-    section > h2::before{position:absolute;left:-3.6rem;top:.3rem;margin:0;width:2.6rem;text-align:right;font-size:1.9rem}
-  }
-  /* Centered via left/transform (not margin) so a block's own margin shorthand can't undo it. */
-  .breakout{position:relative;width:min(60rem,calc(100vw - 2.5rem));left:50%;transform:translateX(-50%)}
-  section.band{background:var(--card);box-shadow:0 0 0 100vmax var(--card);clip-path:inset(0 -100vmax);border-bottom:1px solid var(--rule)}
-  .definition{font-family:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;font-variation-settings:"opsz" 72;font-size:clamp(1.15rem,2.2vw,1.45rem);line-height:1.45;color:var(--ink);margin:0 0 1.6rem;max-width:40rem}
-  .definition strong{font-weight:600}
-  .stance{border-left:3px solid var(--accent);padding:.7rem 1.1rem;background:var(--accent-soft);border-radius:0 6px 6px 0;
-    font-size:1rem;margin:0 0 1.8rem;max-width:40rem}
-  .stance em{color:var(--muted)}
-  .pull{font-family:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;font-variation-settings:"opsz" 72;
-    font-size:clamp(1.25rem,2.2vw,1.55rem);line-height:1.35;font-weight:500;color:var(--accent-ink);
-    margin:1.4rem 0 1.6rem;padding-left:1.1rem;border-left:3px solid var(--accent);max-width:38rem}
-  .bets{margin:1.6rem 0 .4rem;padding:1.1rem 1.3rem;background:var(--card);border:1px solid var(--rule);border-left:3px solid var(--accent);border-radius:0 8px 8px 0}
-  .bets .k{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.5rem}
-  .bets p{margin:.5rem 0;font-size:.97rem}
-  .bets p strong{color:var(--ink)}
-  .byline{display:flex;flex-wrap:wrap;gap:.4rem 1.4rem;font-size:.86rem;color:var(--muted)}
-  .byline span b{color:var(--ink);font-weight:600}
-
-  /* ── sections ── */
-  section{padding:3.8rem 0;border-bottom:1px solid var(--rule-soft)}
-  section:last-of-type{border-bottom:0}
-  h2{font-size:clamp(1.5rem,3vw,2rem);line-height:1.15;font-weight:600;letter-spacing:-.015em;margin:0 0 1rem}
-  h3{font-size:1.15rem;font-weight:600;margin:1.8rem 0 .5rem}
-  p{margin:.65rem 0}
-  .lede{font-size:1.05rem;color:var(--muted)}
-  .lede strong{color:var(--ink);font-weight:600}
-  ul,ol{margin:.5rem 0;padding-left:1.35rem}
-  li{margin:.35rem 0}
-  .note{margin:1.4rem 0;padding:.9rem 1.1rem;border-left:3px solid var(--faint);background:var(--card);border:1px solid var(--rule);border-left-width:3px;border-radius:0 6px 6px 0;font-size:.92rem;color:var(--muted)}
-  .note strong{color:var(--ink)}
-  code{font-family:var(--mono);font-size:.86em;background:var(--rule-soft);padding:.08em .35em;border-radius:3px}
-
-  /* ── comparison table (section 1, "why existing development processes are not enough for AI agents") ── */
-  .compare-wrap{overflow-x:auto;margin:1.2rem 0 1.6rem}
-  table.compare{width:100%;border-collapse:collapse;font-size:.88rem}
-  table.compare th,table.compare td{text-align:left;padding:.6rem .8rem;border-bottom:1px solid var(--rule);vertical-align:top}
-  table.compare thead th{font-family:var(--mono);font-size:.66rem;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);font-weight:600}
-  table.compare tbody th{font-weight:600;color:var(--ink)}
-  @media (max-width:560px){table.compare{font-size:.82rem}table.compare th,table.compare td{padding:.5rem .45rem}}
-
-  /* ── values ── */
-  .values{list-style:none;padding:0;margin:1.2rem 0 0;border-top:1px solid var(--rule)}
-  .values li{display:grid;grid-template-columns:1fr auto 1fr;gap:.6rem 1.2rem;align-items:baseline;
-    padding:.85rem 0;border-bottom:1px solid var(--rule);margin:0;font-family:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;font-variation-settings:"opsz" 72;font-size:1.2rem}
-  .values li .l{font-weight:600;text-align:right}
-  .values li .o{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-  .values li .r{color:var(--muted)}
-  @media (max-width:560px){
-    .values li{display:block;text-align:left;font-size:1.05rem;line-height:1.5}
-    .values li .l{text-align:left}
-    .values li .o{display:inline;margin:0 .4rem}
-  }
-
-  /* ── principles ── */
-  .principles{list-style:none;padding:0;margin:1.2rem 0 0;counter-reset:p}
-  .principle{position:relative;padding:1.2rem 0 1.2rem 3.2rem;border-top:1px solid var(--rule);margin:0}
-  .principle:last-child{border-bottom:1px solid var(--rule)}
-  .principle::before{counter-increment:p;content:counter(p,decimal-leading-zero);position:absolute;left:0;top:1.35rem;
-    font-family:var(--mono);font-size:.8rem;color:var(--accent);font-weight:600}
-  .principle h3{margin:0 0 .35rem;font-size:1.25rem}
-  .principle p{margin:.3rem 0;color:var(--muted);font-size:.97rem}
-  .principle p strong{color:var(--ink)}
-  .principle .cite{font-size:.78rem;color:var(--faint)}
-  .anchor{position:absolute;right:0;top:1.2rem;font-family:var(--mono);font-size:.78rem;color:var(--faint);text-decoration:none;
-    border:1px solid var(--rule);border-radius:4px;padding:.1rem .45rem;background:var(--card)}
-  .anchor:hover{color:var(--accent);border-color:var(--accent)}
-  .anchor[data-copied="copied"]::after{content:" copied!";color:var(--accent)}
-  .anchor[data-copied="failed"]::after{content:" copy failed";color:var(--accent)}
-  .quote{font-family:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;font-variation-settings:"opsz" 72;font-style:italic;font-size:1.05rem;color:var(--ink);margin:.6rem 0 .2rem}
-
-  /* ── two columns (operator / agents) ── */
-  .two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1rem;align-items:start}
-  .col{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:1.1rem 1.25rem}
-  .col h3{margin:0 0 .5rem;font-size:1.05rem}
-  .col ul{font-size:.93rem;color:var(--muted)}
-  .col .no{color:var(--accent-ink)}
-  @media (max-width:640px){.two{grid-template-columns:1fr}}
-
-  /* ── the loop ── */
-  .loop{display:grid;grid-template-columns:repeat(7,1fr);gap:.55rem;margin:1.6rem 0 .6rem}
-  .loop div{position:relative;background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:.9rem .5rem .8rem;text-align:center;font-size:.86rem;font-weight:600}
-  .loop div i{display:block;font-family:var(--mono);font-style:normal;font-size:.66rem;color:var(--faint);margin-bottom:.3rem;letter-spacing:.08em}
-  .loop div.op{border-color:var(--accent);background:var(--accent-soft);color:var(--accent-ink)}
-  .loop div.op i{color:var(--accent)}
-  .loop div small{display:block;font-weight:500;color:var(--accent);font-size:.62rem;margin-top:.3rem;letter-spacing:.08em;text-transform:uppercase}
-  .loop div:not(:last-child)::after{content:"→";position:absolute;right:-.62rem;top:50%;transform:translateY(-50%);color:var(--faint);font-size:.8rem;z-index:1}
-  .loop-note{margin:.2rem 0 1.2rem;font-size:.86rem;color:var(--muted)}
-  @media (max-width:760px){.loop{grid-template-columns:repeat(4,1fr)}.loop div::after{display:none}}
-  @media (max-width:420px){.loop{grid-template-columns:repeat(2,1fr)}}
-
-  /* ── the evolution: four eras, the last one highlighted ── */
-  .eras{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin:1.4rem 0 1.6rem}
-  .eras div{background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:.95rem 1rem}
-  .eras div i{display:block;font-family:var(--mono);font-style:normal;font-size:.66rem;letter-spacing:.1em;color:var(--faint);margin-bottom:.35rem}
-  .eras div b{display:block;font-family:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;font-variation-settings:"opsz" 72;font-size:1.15rem;font-weight:600;margin-bottom:.35rem}
-  .eras div p{margin:0;font-size:.86rem;color:var(--muted);line-height:1.5}
-  .eras div.now{border-color:var(--accent);background:var(--accent-soft)}
-  .eras div.now i,.eras div.now b{color:var(--accent-ink)}
-  @media (max-width:820px){.eras{grid-template-columns:repeat(2,1fr)}}
-  @media (max-width:480px){.eras{grid-template-columns:1fr}}
-
-  /* ── structure of work: a tree, not a row of cards. Feature at the root; the optional Spec hangs off it
-     sideways on a dashed line; Story beneath; Task and Bug beneath that. The stems are drawn with
-     pseudo-elements, so the markup stays a plain definition list and the descriptions carry the relationships. ── */
-  .tree{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);grid-template-areas:"feature spec" "initiative initiative" "task bug";column-gap:.9rem;row-gap:1.5rem;margin:1rem 0 0}
-  .tree>div{position:relative;background:var(--card);border:1px solid var(--rule);border-radius:8px;padding:.9rem 1rem}
-  .tree .feature{grid-area:feature}
-  .tree .spec{grid-area:spec;border-style:dashed;background:var(--paper)}
-  .tree .initiative{grid-area:initiative}
-  .tree .task{grid-area:task}
-  .tree .bug{grid-area:bug}
-  .tree .initiative::before,.tree .task::before,.tree .bug::before{content:"";position:absolute;left:2rem;top:-1.5rem;height:1.5rem;border-left:2px solid var(--rule)}
-  .tree .spec::before{content:"";position:absolute;left:-.9rem;top:50%;width:.9rem;border-top:2px dashed var(--rule)}
-  .tree dt{font-family:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;font-variation-settings:"opsz" 72;font-weight:600;font-size:1.05rem;margin:0 0 .25rem}
-  .tree dd{margin:0;font-size:.88rem;color:var(--muted)}
-  /* Narrow: one column, nesting shown by indent instead of stems. Spec and Story sit one step in under
-     Feature; Task and Bug one step further under Story. */
-  @media (max-width:560px){
-    .tree{grid-template-columns:1fr;grid-template-areas:"feature" "spec" "initiative" "task" "bug";row-gap:.7rem}
-    .tree>div::before{display:none}
-    .tree .spec,.tree .initiative{margin-left:1.25rem}
-    .tree .task,.tree .bug{margin-left:2.5rem}
-  }
-
-  /* ── one worked example under the loop: a rule in the margin, subordinate to the lifecycle above it ── */
-  .example{margin:1.4rem 0 .4rem;padding:.2rem 0 .2rem 1.1rem;border-left:3px solid var(--rule);font-size:.93rem;color:var(--muted)}
-  .example .k{display:block;font-family:var(--mono);font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem}
-  .example p{margin:.3rem 0 .6rem;color:var(--ink)}
-  .example dl{margin:0}
-  .example dl div{margin:.35rem 0}
-  .example dt{display:inline;font-weight:600;color:var(--ink)}
-  .example dt::after{content:":"}
-  .example dd{display:inline;margin:0 0 0 .35em}
-  .anatomy{columns:2;column-gap:2rem;margin:1rem 0 0;padding-left:1.4rem}
-  .anatomy li{break-inside:avoid;font-size:.95rem;color:var(--muted);margin:.4rem 0}
-  .anatomy li b{color:var(--ink);font-weight:600}
-  .anatomy li.later{color:var(--faint)}
-  .anatomy li.later b{color:var(--muted)}
-  @media (max-width:640px){.anatomy{columns:1}}
-  .states dt{font-weight:600;margin-top:1rem}
-  .states dt .st{font-family:var(--mono);font-size:.68rem;color:var(--accent);margin-left:.5rem;letter-spacing:.06em}
-  .states dd{margin:.25rem 0 0;color:var(--muted);font-size:.95rem}
-
-  /* ── vocabulary ── */
-  .vocab{display:grid;grid-template-columns:repeat(2,1fr);gap:.8rem 1.6rem;margin-top:1rem}
-  .vocab div{border-top:1px solid var(--rule);padding-top:.6rem}
-  .vocab dt{font-weight:600;font-family:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;font-variation-settings:"opsz" 72;font-size:1.05rem}
-  .vocab dd{margin:.2rem 0 0;font-size:.9rem;color:var(--muted)}
-  @media (max-width:640px){.vocab{grid-template-columns:1fr}}
-
-  /* ── reject list ── */
-  .reject li{margin:.5rem 0}
-  .reject b{font-weight:600}
-
-  /* ── amendments ── */
-  details.amend{border-top:1px solid var(--rule);padding:.7rem 0}
-  details.amend:last-of-type{border-bottom:1px solid var(--rule)}
-  details.amend summary{cursor:pointer;list-style:none;display:flex;gap:1rem;align-items:baseline}
-  details.amend summary::-webkit-details-marker{display:none}
-  details.amend summary .d{font-family:var(--mono);font-size:.74rem;color:var(--accent);white-space:nowrap;min-width:9.5rem}
-  details.amend summary .t{font-weight:600}
-  details.amend summary::after{content:"+";margin-left:auto;color:var(--faint);font-family:var(--mono)}
-  details.amend[open] summary::after{content:"–"}
-  details.amend .body{padding:.6rem 0 .4rem 10.5rem;color:var(--muted);font-size:.93rem}
-  details.amend .body p{margin:.5rem 0}
-  @media (max-width:640px){details.amend .body{padding-left:0}details.amend summary{flex-wrap:wrap}}
-
-  /* ── bridge / footer ── */
-  .story{margin:1.3rem 0 0;font-size:.95rem}
-  .story a{font-weight:500}
-  .door{margin:1.8rem 0 0;padding:1.1rem 1.25rem;border:1px dashed var(--faint);border-radius:8px}
-  .door h3{margin:0 0 .4rem;font-size:1.1rem}
-  .door p{margin:0;color:var(--muted);font-size:.95rem}
-  .door strong{color:var(--ink)}
-  footer{padding:2.5rem 0 4rem;color:var(--faint);font-size:.82rem;border-top:1px solid var(--rule);margin-top:3rem}
-  footer p{margin:.35rem 0}
-  .final{list-style:none;padding:0;margin:1rem 0 0}
-  .final li{font-family:"Fraunces","Iowan Old Style","Palatino Linotype",Georgia,serif;font-variation-settings:"opsz" 72;font-size:1.12rem;padding:.55rem 0;border-bottom:1px solid var(--rule-soft);margin:0}
-
-  /* ── print: always light, one column, every amendment open, external URLs spelled out ── */
-  @page{margin:16mm 15mm 18mm}
-  @media print{
-    :root,:root:not([data-theme="light"]){
-      --paper:#fff; --card:#fff; --ink:#000; --muted:#333; --faint:#666;
-      --rule:#bbb; --rule-soft:#d8d8d8; --accent:#8b2e1f; --accent-ink:#6f2418; --accent-soft:#f3ece9;
-    }
-    *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-    html{scroll-behavior:auto}
-    body{font-size:10.5pt;line-height:1.5;background:#fff;color:#000}
-    .bar,.anchor{display:none}
-    .wrap{width:100%}
-    .breakout{width:100%;left:auto;transform:none}
-    header.hero{padding:0 0 1.4rem}
-    h1{font-size:26pt}
-    h2{font-size:16pt;break-after:avoid}
-    h3{break-after:avoid}
-    section{padding:1.5rem 0}
-    section.band{box-shadow:none;clip-path:none;background:transparent}
-    section > h2::before{position:static;margin:0 0 .25rem;width:auto;text-align:left;font-size:1.25rem}
-    #principles,#amendments{break-before:page}
-    .principle,.eras div,.tree div,.vocab div,.col,.loop,.bets,.note,.stance,.pull,.door,details.amend,.values li,.states dd,.final li{break-inside:avoid}
-    .eras{grid-template-columns:repeat(2,1fr)}
-    .anatomy{columns:1}
-    .loop div{font-size:.72rem;padding:.6rem .3rem .5rem}
-    .principle p,.lede,.note,.col ul,.states dd,.vocab dd,.tree dd,.eras div p,.bets p,details.amend .body{color:#222}
-    details.amend summary::after{display:none}
-    details.amend .body{padding-left:0}
-    a{color:inherit;text-decoration:none}
-    a[href^="http"]::after{content:" (" attr(href) ")";font-size:.82em;color:#555;word-break:break-all}
-    a[href="https://raguvind.com"]::after{content:none}
-    footer{padding:1rem 0 0;margin-top:1.5rem}
-  }
-</style>
+}
+</script>
 </head>
 <body>
 
 <div class="bar"><div class="wrap">
-  <a class="brand" href="#top">Operator<b>-</b>Led</a>
+  <a class="brand" href="#top">Operator-Led</a>
   <nav class="links" id="sections" aria-label="Sections">
-    <a href="#values">Values</a><a href="#principles">Principles</a><a href="#loop">The loop</a>
-    <a href="#model">Operating model</a><a href="#vocabulary">Vocabulary</a><a href="#amendments">Amendments</a>
+    <a href="#principles">Principles</a><span class="sep" aria-hidden="true">|</span><a href="#loop">The loop</a><span class="sep" aria-hidden="true">|</span><a href="#model">Operating model</a><span class="sep" aria-hidden="true">|</span><a href="/practice">The practice</a>
   </nav>
   <button type="button" class="contents" aria-expanded="false" aria-controls="sections">Contents</button>
-  <span class="ver">v1.0 · 7 Sep 2026</span>
 </div></div>
 
 <main class="wrap" id="top">
@@ -324,10 +59,10 @@
 <header class="hero">
   <p class="kicker">Operator-Led Software Development</p>
   <h1>Manifesto for <span style="white-space:nowrap">Operator-Led</span> Software Development</h1>
-  <h2 class="question">Why a new development process for AI agents?</h2>
-  <p class="problem">AI agents can now perform substantial development work, but the processes around them still
-  largely assume humans do the work and review the results. As agents produce more code, review alone becomes an
-  increasingly difficult way to maintain control.</p>
+  <h2 class="question">Coding agents now do more than anyone can follow.</h2>
+  <p class="problem">Review alone can no longer keep a person in control.</p>
+  <p class="pull">Agentic tools determine what an agent <em>can</em> do. This method establishes what it <em>may</em>
+  do, under whose authority, and what must be proven before the outcome is accepted.</p>
   <p class="kicker method">The proposed method</p>
   <p class="definition"><strong>Operator-Led Software Development</strong> is a way of building software in which a
   human operator sets intent, grants bounded authority to AI agents, judges the evidence, and accepts the outcome. AI
@@ -336,13 +71,14 @@
   <div class="stance"><strong>The operator is in command</strong> — the final authority, whether or not their hands are
   on the controls.</div>
   <div class="byline">
-    <span>Proposed and authored by <b>Raguvind Tharanitharan</b> · <a href="https://raguvind.com">raguvind.com</a></span>
-    <span>The term <b>Operator-Led Software Development</b> is coined in this document</span>
-    <span>First written <b>19 August 2026</b>, while running two real projects</span>
-    <span>Published <b>7 September 2026</b> · version 1.0</span>
-    <span>Last revised <b>25 September 2026</b></span>
+    <span>By <b>Raguvind Tharanitharan</b> · <a href="https://raguvind.com">raguvind.com</a></span>
+    <span>Version 1.0 · last revised <b>12 December 2026</b></span>
   </div>
   <p class="story"><a href="https://raguvind.com/writing/faster-than-you-can-follow">Read the incidents that produced this →</a></p>
+  <div class="support" data-support hidden>
+    <button type="button" class="star" data-support-button>★ I support this<span class="n" data-support-count></span></button>
+    <p class="support-hint">One click. No sign-up.</p>
+  </div>
 </header>
 
 <section id="why">
@@ -409,6 +145,18 @@
     Whoever is accountable for a codebase needs a durable way to decide which outcomes enter it. That is what this
     method provides.</p>
   </div>
+  <h3 id="not-for">When you do not need this</h3>
+  <p>This method has a cost: a Plan to read, a verdict to give, a record to keep. It earns that cost only when agents
+  do more than you can review line by line. You do not need it when:</p>
+  <ul>
+    <li>the work is throwaway: a prototype, a spike, a script you will delete this week;</li>
+    <li>one agent makes small changes that you read in full before you accept them;</li>
+    <li>nothing rides on the outcome: no users, no data, nobody else who has to trust what was built.</li>
+  </ul>
+  <p>You need it when agents do more than you can follow, when more than one of them works on the same codebase, or
+  when someone will later ask who approved a change and why.</p>
+  <p>A small process that is followed beats a complete one that is ignored. If this one would be ignored on your
+  project, do not adopt it there.</p>
 </section>
 
 <section id="values" class="band">
@@ -526,6 +274,7 @@
       <p>This is not a courtesy. If deciding requires reconstructing what the agent did, the method has moved the cost
       rather than removed it, and the operator will stop reading &mdash; which is the same as not being in command.</p></li>
   </ol>
+  <p class="tell" data-talk-link hidden>Disagree with a principle, or work this way already? <a href="#talk">Tell me what you think.</a></p>
 </section>
 
 <section id="loop" class="band">
@@ -536,28 +285,24 @@
     <div><i>01</i>Capture</div><div><i>02</i>Shape</div><div class="op"><i>03</i>Authorize<small>operator</small></div>
     <div><i>04</i>Execute</div><div><i>05</i>Prove</div><div class="op"><i>06</i>Accept<small>operator</small></div><div><i>07</i>Learn</div>
   </div>
-  <p class="loop-note">The loop is not strictly linear. A rejection returns work for correction with its history intact — in the record it then shows Needs Revision, not Backlog.</p>
+  <p class="loop-note">The loop is not strictly linear. A rejection returns work for correction with its history intact.</p>
   <dl class="states">
     <dt>1 · Capture</dt><dd>An idea, request, defect, or concern is recorded without pretending it is ready. Capture
     protects the thought from being lost; it does not authorize work.</dd>
     <dt>2 · Shape</dt><dd>The problem, desired outcome, proposed scope, dependencies, risks, alternatives, and acceptance
     evidence are made clear enough for a decision. Shape is finished when there is a proposal: a document the operator
     can decide on, not a form someone filled in.</dd>
-    <dt>3 · Authorize <span class="st">record state: Backlog</span></dt><dd>The operator chooses whether the work should
+    <dt>3 · Authorize</dt><dd>The operator chooses whether the work should
     proceed, its priority, its owner, its boundaries, and its investment appetite. What the operator authorizes is a
     Plan: the proposal Shape produced, read in full. Without a Plan there is nothing to authorize. Authorization creates
-    a lease. Until authorization, the record shows the work as <em>Backlog</em>: captured, but not yet authorized. The label describes a
-    condition. It is not an instruction to the operator.</dd>
-    <dt>4 · Execute <span class="st">record state: In Progress</span></dt><dd>The assigned AI agent works within the lease and
+    a lease.</dd>
+    <dt>4 · Execute</dt><dd>The assigned AI agent works within the lease and
     may make the ordinary implementation decisions the outcome requires. Any material scope expansion, new risk,
     collision with another agent, or exhausted investment appetite returns control to the operator.</dd>
-    <dt>5 · Prove <span class="st">record state: Awaiting Verdict</span></dt><dd>The agent produces the evidence required by
-    the authorized proposal, appropriate to the risk. A submitted result puts the record in <em>Awaiting Verdict</em>; the judgment that follows is the
-    operator's alone.</dd>
+    <dt>5 · Prove</dt><dd>The agent produces the evidence required by
+    the authorized proposal, appropriate to the risk. The judgment that follows is the operator's alone.</dd>
     <dt>6 · Accept</dt><dd>The operator determines whether the evidence proves the authorized outcome. A rejection
-    states what evidence or outcome is missing and sends the work back without erasing its history. In the record the work
-    then shows <em>Needs Revision</em>, not Backlog: rejected work has been authorized, done and found wanting, and the state
-    says so.</dd>
+    states what evidence or outcome is missing and sends the work back without erasing its history.</dd>
     <dt>7 · Learn</dt><dd>Material surprises become durable knowledge: a decision, a new rule, a defect, a changed
     acceptance condition, or an improvement to this process. Learning is complete only when it can change future
     behaviour.</dd>
@@ -619,52 +364,13 @@
     </div>
   </div>
 
-  <h3>The structure of work</h3>
-  <p>Every meaningful item leads upward to the intent it serves. Product purpose, the reason the product exists, is
-  context a project may record; it is not a level of this structure. The method begins when purpose becomes a concrete
-  product outcome worth pursuing. The structure is Feature → Story → Task and Bug; a Spec is an optional design
-  record attached to a Feature, not a level of its own.</p>
-  <dl class="tree breakout">
-    <div class="feature"><dt>Feature</dt><dd>A product-level outcome worth pursuing, stated with a clear goal, why it matters, and a way to recognize success. Its state is derived from the work below it, and that work exists to advance the outcome.</dd></div>
-    <div class="spec"><dt>Spec <span style="font-family:var(--mono);font-size:.62rem;color:var(--faint);font-weight:400">optional artifact</span></dt><dd>A short design record attached to a Feature when important decisions need to survive across multiple Stories. It carries no authority on its own. Once the operator freezes it, changing it requires a visible amendment.</dd></div>
-    <div class="initiative"><dt>Story</dt><dd>A bounded, verifiable outcome that advances one Feature, and the unit the operator authorizes and accepts. User-facing or technical, it states what becomes true when it is done, not how; it defines what it includes, what it excludes, and the conditions the operator will judge its evidence against. Delivered through an operator-approved Plan, one approved and current at a time; rejected and superseded Plans keep their history. Not a change, and not sized by a sprint: as large as one decision to authorize, never estimated in points.</dd></div>
-    <div class="task"><dt>Task</dt><dd>Bounded work with a stated expected result. Work outside the approved scope becomes a new Task, not an extra step slipped into the current one.</dd></div>
-    <div class="bug"><dt>Bug</dt><dd>A record that the software did something other than what was intended. Bugs keep their own history, because they show where both the product and the process are going wrong.</dd></div>
-  </dl>
-
-  <h3>The anatomy of a proposal</h3>
-  <p>Shape produces a document, not a form. Its parts, in the order a reader meets them. The last three are written
-  during and after the build. The depth of a proposal should match the scope and risk of the work. The obligation is
-  to make the decision possible, not to fill every heading.</p>
-  <ol class="anatomy">
-    <li><b>In plain words</b>, before any detail: a story a non-technical reader can follow.</li>
-    <li><b>Measurements taken today</b>, at a named commit, not impressions.</li>
-    <li><b>The one idea this turns on</b>, argued against the alternative it beat.</li>
-    <li><b>The boundaries, decided</b>, including the procedures the work will follow, by name.</li>
-    <li><b>Deliberately not changed</b>, with the reason each thing stays as it is.</li>
-    <li><b>Where the framing is wrong</b>: the proposal pushes back on itself first.</li>
-    <li><b>How success is proven</b>, with checks that can actually fail.</li>
-    <li class="later"><b>What the build found</b>: discoveries and corrections, left visible.</li>
-    <li class="later"><b>Done when, as it finished</b>: gates that were not met are marked, not passed over.</li>
-    <li class="later"><b>What this does not fix</b>: the limit, stated plainly.</li>
-  </ol>
-  <p>Two rules go with it. <strong>The contract freezes but the document lives</strong>: approval fixes the scope,
-  boundaries, and acceptance conditions. The Plan may accumulate implementation notes, discoveries, and evidence.
-  Changing the approved contract requires a new operator Decision, and the authorized change is recorded in the Plan.
-  Acceptance is judged
-  against the approved contract, including any authorized amendments. <strong>A proposal earns trust through evidence,
-  not formatting.</strong> Numbers taken from a real commit, a correction left visible, a gate marked as not met: those
-  are what make it trustworthy.</p>
-
-  <h3>Two ledgers beside the work</h3>
-  <p>The work hierarchy records what is being done and why. Two append-only ledgers record what happened around it.
-  The <strong>activity ledger</strong> records each agent activity: who acted, under which Plan, when it began and
-  ended, how it ended, its known cost, and the evidence it produced&mdash;or why it produced none. The
-  <strong>decision ledger</strong> records every decision that changed direction, scope, authority, priority, or
-  accepted risk, together with the question, the options, the operator's choice and reason, and what it affected.</p>
-  <p>The method requires these records, not a particular way of collecting them. A cost that is not known stays
-  unknown rather than becoming zero. Failed attempts, rework, uncertainty, and cost remain visible because hiding
-  them would make the record less truthful than the work.</p>
+  <h3>The records the method needs</h3>
+  <p>The method does not prescribe a tool. It requires four records for every piece of authorized work: the
+  <strong>approved Plan</strong>, <strong>what was done under it</strong>, <strong>the evidence</strong> it produced,
+  and <strong>the operator's verdict</strong>, together with the decisions that changed direction, scope, authority,
+  priority, or accepted risk. Keep them in whatever tools your team already uses. <a href="/practice">The practice</a>
+  describes one complete way to keep them: a structure of work, the states a record shows, the anatomy of a proposal,
+  and two ledgers.</p>
   <h3>Two kinds of dependency</h3>
   <p>One work item has at most one executing owner unless collaboration is explicitly authorized. Several agents may
   investigate or review the same item, but their activities stay separately visible. And two kinds of dependency must
@@ -703,7 +409,7 @@
     <div><dt>Operator</dt><dd>The one human who sets intent, grants authority, and accepts outcomes. Accountable for every change they accept, even when agents did the work.</dd></div>
     <div><dt>AI agent</dt><dd>A capable contributor — software that plans, writes, tests, and reviews under a human's direction — that may propose and execute, and decides only inside the authority it was granted.</dd></div>
     <div><dt>Intent</dt><dd>What the operator is trying to accomplish, stated as an outcome rather than a task and recorded in the structure of work. A Feature records the product outcome being pursued; a Story records the bounded outcome beneath it. Every piece of work leads upward to the intent it serves. Intent is what authority is granted for.</dd></div>
-    <div><dt>Plan</dt><dd>A proposal, written to the anatomy, that an agent submits and the operator decides on. Proposed until decided; authorizes nothing by itself.</dd></div>
+    <div><dt>Plan</dt><dd>A proposal, written to <a href="/practice#anatomy">the anatomy</a>, that an agent submits and the operator decides on. Proposed until decided; authorizes nothing by itself.</dd></div>
     <div><dt>Lease</dt><dd>Authority with edges: who may act, on what, within what scope, and until when. Created when the operator approves a plan; closed by the verdict.</dd></div>
     <div><dt>Activity</dt><dd>One recorded action by an agent under a lease, against the Plan it executes. Not a log line: an authorized action with its provenance attached.</dd></div>
     <div><dt>Evidence</dt><dd>Proof appropriate to the risk, attached to the acceptance conditions fixed before the work began.</dd></div>
@@ -711,8 +417,6 @@
     <div><dt>Verdict</dt><dd>The operator's judgment on a submission: accept, reject, redirect, or stop, with a reason in the operator's own words.</dd></div>
     <div><dt>Decision</dt><dd>Any recorded operator act that changes direction, scope, authority, priority, or accepted risk. Append-only. The reason is part of the record.</dd></div>
     <div><dt>The loop</dt><dd>Capture → Shape → Authorize → Execute → Prove → Accept → Learn. Authorize and Accept are the operator's alone.</dd></div>
-    <div><dt>Backlog · In Progress · Awaiting Verdict · Needs Revision</dt><dd>The four record states a work item shows: captured with nothing authorized; executing under a lease; submitted and awaiting the operator; rejected and waiting for a new Plan.</dd></div>
-    <div><dt>Feature · Story · Task · Bug</dt><dd>The structure of work, top to bottom — every item leading upward to the intent it serves. A Feature may also carry an optional Spec when design decisions need to survive across multiple Stories.</dd></div>
   </dl>
 </section>
 
@@ -731,283 +435,40 @@
   </ul>
 </section>
 
-<section id="amendments">
-  <h2>How this manifesto changes</h2>
-  <p class="lede">This is a governing document, not scripture. A change must record the observed problem that prompted
-  it, which principle or practice changes, why the replacement is expected to work better, and the date and operator
-  decision. AI agents may propose amendments. They may not quietly change the operating model while implementing the
-  tooling.</p>
-  <p class="note"><strong>The log below is this document's own history, with the project names left in.</strong> It was
-  written while running two real projects: a small algorithmic trading firm and a software-development project that
-  implements the method. Every entry started as a problem somebody actually hit. The entries have not been cleaned up
-  after the fact.</p>
 
-  <details class="amend"><summary><span class="d">25 September 2026</span><span class="t">The ledgers describe the method, not the tooling.</span></summary><div class="body">
-    <p>Observed problem: the ledger section mixed the method's recordkeeping requirements with collection details about
-    providers, models, APIs, and terminal sessions. The reader had to separate the durable principle from one possible
-    implementation.</p>
-    <p>What changes: the section now defines the activity ledger and decision ledger in method terms. It keeps the
-    requirement that unknown cost remains unknown and that failed attempts, rework, uncertainty, and cost stay visible.
-    It removes the mechanics of how a particular system may collect those facts.</p>
-    <p>Why this is expected to work better: the manifesto states what every implementation must preserve without
-    prescribing its instrumentation. Date and decision: 25 September 2026, operator RT.</p>
-  </div></details>
 
-  <details class="amend"><summary><span class="d">25 September 2026</span><span class="t">One claim in place of two bets.</span></summary><div class="body">
-    <p>Observed problem: the two future-facing bets made the same argument at greater length: agents will increase the
-    volume of work that requires human judgment. Their speculative detail interrupted the transition from the problem to
-    the method.</p>
-    <p>What changes: the two bets become one claim. Agents will produce and change software faster than people can
-    reasonably inspect it, while making investigation, repair, and translation cheaper. The supporting security citation
-    and the conclusion remain: accountable people need a durable basis for deciding what is accepted. No principle,
-    lifecycle phase, or operating responsibility changes.</p>
-    <p>Why this is expected to work better: the reader reaches the method sooner without losing the premise that makes
-    the method necessary. Date and decision: 25 September 2026, operator RT.</p>
-  </div></details>
-
-  <details class="amend"><summary><span class="d">25 September 2026</span><span class="t">The operator receives decisions, not transcripts.</span></summary><div class="body">
-    <p>Observed problem: a process can preserve every action and still make the accountable person reconstruct the
-    work from long agent reports. The record becomes another place to read rather than a means of exercising judgment.
-    Principle 5 governs the language of a decision, but it did not govern the reports that fill the time between
-    decisions.</p>
-    <p>What changes: a thirteenth principle. Agent reports state what happened, what remains unresolved, what is
-    assumed, and what the operator is being asked to decide. Evidence is cited rather than narrated. The complete
-    record stays addressable underneath and is shown in full whenever the operator asks. The artifact being decided is
-    the deliberate exception: a Plan, proposed outcome, or acceptance evidence is reviewed in full, not through a
-    summary.</p>
-    <p>Why this is expected to work better: compression saves the operator from reconstructing context without hiding
-    the work. The operator can stay in command at normal speed, while retaining the ability to inspect every detail
-    when judgment requires it. Date and decision: 25 September 2026, operator RT.</p>
-  </div></details>
-
-  <details class="amend"><summary><span class="d">21 September 2026</span><span class="t">A fourth record state, Needs Revision.</span></summary><div class="body">
-    <p>Observed problem: Backlog is defined as "captured, nothing authorized", and the lifecycle returned rejected work to
-    it. A Story that had consumed a Plan, a Lease and a verdict then read as if none of that had happened; the record hid
-    an authorization cycle and its investment behind the word for work never started.</p>
-    <p>What changes: a rejection derives <strong>Needs Revision</strong>, the record's fourth state beside Backlog, In
-    Progress and Awaiting Verdict. It holds until a new Plan is approved, when the work is In Progress again, or until a
-    later verdict stops or redirects it. It is derived from the newest verdict and the Plans after it, never stored.</p>
-    <p>Why this is expected to work better: the operator and the agent read what happened from the state alone, without
-    opening the history, and Backlog keeps its one meaning.</p>
-  </div></details>
-
-  <details class="amend"><summary><span class="d">21 September 2026</span><span class="t">The Initiative is renamed the Story.</span></summary><div class="body">
-    <p>Observed problem: in Jira and the portfolio tools this document's readers come from, an Initiative sits <em>above</em>
-    Epics and Features — a quarter-long effort spanning many of them. This document put it below the Feature, so the word
-    pointed the wrong way on first sight, and the reference implementation was about to give that level a permanent
-    identifier.</p>
-    <p>What changes: the level is the <strong>Story</strong>, <code>STORY-001</code>. A Story is a bounded, verifiable
-    outcome that advances one Feature, and the unit the operator authorizes and accepts. It may be user-facing or
-    technical; either way it states what becomes true when it is done, not how. It defines what it includes, what it
-    excludes, and the conditions the operator will judge its evidence against. It is delivered through an
-    operator-approved Plan; only one Plan may be approved and current for a Story at a time, and rejected and superseded
-    Plans keep their history. Two corrections were made on the way, both to the author's own first draft: a Story is an
-    outcome, not a change, because a change names a mechanism; and what must change belongs to the Plan, not the Story,
-    or the Story becomes a small Plan nobody read. Approving a Plan is not accepting the Story; the outcome is judged on
-    evidence, afterwards. Records on the old store keep their <code>INIT</code> identifiers; history is not renamed, and
-    the earlier entries below still say Initiative.</p>
-    <p>Why this is expected to work better: to the people this method is for, Story already means the bounded, owned,
-    accepted unit under a Feature, with the outcome sentence and the acceptance criteria they know. Its one piece of
-    baggage — sprint sizing — is named and refused: a Story is as large as one decision to authorize, and is never
-    estimated in points. A borrowed word with the opposite meaning cost every new reader an unlearning; a familiar word
-    with one stated difference costs them a sentence.</p>
-  </div></details>
-
-  <details class="amend"><summary><span class="d">17 September 2026</span><span class="t">The problem before the method, and the Plan as a contract.</span></summary><div class="body">
-    <p>Observed problem: the first reader from outside the two projects could not tell from the page what problem this
-    solves or how it differs from the agentic coding tools people already use. The argument for it was spread across
-    Section 1 and repeated itself; "seven states" and the three record states still shared a word the 23 August entry
-    had separated; the structure of work was drawn as a row of five cards, with the optional Spec looking like a level
-    of its own; and the two-ledgers passage could still be read as claiming automatic cost tracking, which the
-    20 August entry had corrected once already.</p>
-    <p>What changes: the page opens by asking why a new development process is needed for AI agents, and states the
-    problem before the definition. Section 1 runs in one order — what changed, the historical comparison (with the
-    absolute claims about Agile and DevOps removed), what existing tools provide and do not automatically establish,
-    the 144-script incident, what this method changes, the two bets — and the security citation is framed as evidence
-    of a specific risk rather than a universal comparison. The loop is seven <em>phases</em> with three record states,
-    a note says it is not strictly linear, and one worked example follows the Plan-as-spine paragraph. The anatomy of
-    a proposal gains proportionality: the obligation is to make the decision possible, not to fill every heading. Its
-    two rules now say what freezes at approval, that changing the approved contract is a new operator Decision recorded
-    in the Plan, and that acceptance is judged against the approved contract including authorized amendments.
-    Principle 7 adds that evidence must be inspectable or reproducible, not merely reported by the agent. The structure
-    of work is drawn as a tree with the Spec attached to the Feature. The ledgers passage separates what the method
-    requires from what the reference implementation records.</p>
-    <p>Why this is expected to work better: a reader meets the problem, the gap, and the method in that order and in one
-    place, and the document uses its own terms — phases, record states, contract, Decision — the way the record does.
-    What is given up: the concluding paragraphs after the two bets, whose scope statements already lived in the
-    operating model and the vocabulary. Same day, presentation only: section links open from a Contents button on
-    narrow screens, headings clear the sticky bar when navigated to, the permalink says <em>copied!</em> or <em>copy
-    failed</em>, and readers who prefer reduced motion get none. Date and decision: 17 September 2026, operator RT,
-    after the first external review.</p>
-  </div></details>
-
-  <details class="amend"><summary><span class="d">8 September 2026</span><span class="t">The Plan is the spine of the loop.</span></summary><div class="body">
-    <p>Observed problem: the method described Shape, authorization, leases, evidence, and acceptance, but did not
-    clearly name the object connecting them. What changes: the Plan is now explicitly the thing the operator
-    authorizes. Shape produces it; authorization fixes it; the lease grants authority to execute it; Prove produces the
-    evidence it requires; and Accept judges the result against the outcome it names. A Plan authorizes nothing by
-    itself — it becomes binding only when approved by the operator. Why this is expected to work better: there is now
-    one durable reference for what was proposed, what was authorized, what was executed, and what must be proven. Date
-    and decision: 8 September 2026, operator RT.</p>
-    <p>Note, same day: the Activity vocabulary entry said an Activity is recorded "against one plan step." That is the
-    reference implementation's discipline, not the method's. The method requires that an Activity happen under the
-    authority of the approved Plan; the entry now says "against the Plan it executes."</p>
-  </div></details>
-
-  <details class="amend"><summary><span class="d">7 September 2026</span><span class="t">The structure of work is rooted at the Feature.</span></summary><div class="body">
-    <p>Observed problem: the structure of work was drawn with a North Star at its top, as though product purpose were a
-    level of the hierarchy. It never was. It is not authorized, leased, executed, proved, accepted, or closed; the
-    reference implementation records it as text on the project, not as work. Meanwhile the method had begun treating
-    "intent" as its first concept, and placing product purpose above the Feature blurred where actionable intent is
-    actually recorded.</p>
-    <p>What changes: the structure of work is Feature → Initiative → Task and Bug, with a Spec as an optional design
-    record attached to a Feature. The Feature is the root of recorded intent and must state why it matters in its own
-    words; that is where "why are we doing this work?" is answered. Product purpose remains context a project may
-    record, outside the structure of work; the method begins when purpose becomes a concrete product outcome worth
-    pursuing. What is given up: the recorded criterion above the Feature ("does it move the product toward the North
-    Star?"). Choosing which Features matter was always the operator's act, and it now rests on the operator's judgment
-    and the Feature's recorded reason rather than on a test against a higher record.</p>
-    <p>Why this is expected to work better: every level of the tree is now something that moves through the loop, the
-    method stops prescribing a product-purpose artifact it never governed, and the reference implementation and the
-    description finally match. Date and decision: 7 September 2026, operator RT.</p>
-  </div></details>
-
-  <details class="amend"><summary><span class="d">6 September 2026</span><span class="t">Two values, tested against the method.</span></summary><div class="body">
-    <p>Observed problem: preparing the values for a public reader, each pair was checked against what the rest of this
-    document actually says. Two did not hold up. "Dependency clarity over a crowded task list" contrasted a real value
-    with the wrong failure: the claim is not about visualization but about <em>when</em> structure is known — declared
-    beforehand, or discovered through a merge conflict — and the "two kinds of dependency" principle had been left out of
-    this page entirely, so the value stood there with nothing under it. "Learning over ceremonial compliance" set a state
-    against a vice, and "learning" alone did not say which kind: a retrospective also counts, and the seventh state
-    requires more than that.</p>
-    <p>What changed: "dependency clarity over <strong>collision discovery</strong>"; "<strong>durable</strong> learning
-    over ceremonial compliance," borrowing the word already carried by "durable decisions" two lines up; the two-kinds
-    principle restored under the operating model. "Economic visibility over token anxiety" was examined and kept: it
-    names a specific anti-pattern this document rejects. All nine values now describe things the method can defend line
-    by line. Date and decision: 6 September 2026, operator RT.</p>
-  </div></details>
-
-  <details class="amend"><summary><span class="d">5 September 2026</span><span class="t">The name.</span></summary><div class="body">
-    <p>Observed problem: the working name, "Operator-Led PDLC," was an adjective carrying a non-standard acronym the
-    reader had to decode before caring, and the bare adjective carries an unrelated private-equity meaning. Two days of
-    research — registry checks, collision searches, the naming histories of Agile, Lean, DevOps, and the OODA loop — and
-    one deliberate re-opening settled the formal name as <strong>Operator-Led Software Development</strong>: the
-    template Agile itself used, whose founding document was the <em>Manifesto for Agile Software Development</em>.</p>
-    <p>What changed: the title, and every "PDLC" that named the concept now names it; every "PDLC" that meant the seven
-    states now says "the lifecycle," which is what it always meant. The concept names the discipline; the reference
-    implementation covers the whole lifecycle from intent to acceptance. Date and decision: 5 September 2026, operator RT.</p>
-  </div></details>
-
-  <details class="amend"><summary><span class="d">30 August 2026</span><span class="t">The scope, stated plainly.</span></summary><div class="body">
-    <p>Observed problem: a conversation about what the reference implementation is worth building and selling as
-    drifted into framing it as a governance platform for ATAM's production system. The operator corrected it: the method
-    governs how a project gets <em>built</em>; ATAM's own governance — the order gate, the authority rules, the data
-    guard — runs its production behaviour entirely on its own, with or without the build tooling reachable. Nothing in
-    this document said that boundary plainly before.</p>
-    <p>What changed: a new section states it directly. Why this is expected to work better: without it, the document
-    invites exactly the conflation that just happened — mistaking build-time authorization for runtime governance,
-    which are different jobs with different owners. Date and decision: 30 August 2026, operator RT.</p>
-  </div></details>
-
-  <details class="amend"><summary><span class="d">29 August 2026</span><span class="t">The Feature Spec, and Steps before a new Task.</span></summary><div class="body">
-    <p>Observed problem: retiring one employee (the control) produced three separate Plans in a row — TASK-037, then
-    BUG-026, then BUG-027 — each re-arguing the same wind-down design because nothing durable held it above the Plan
-    level; earlier the same week, an agent stopped mid-investigation because a Task did not yet exist for it, the same
-    over-ceremony this document already names as a risk. Research into how other agent-native teams work confirmed the
-    fix is not a heavier document — one such team moved to <em>less</em> upfront design, not more, once agentic coding
-    became the default — but a short, optional Spec above the Initiative, and a clear line between foreseen sub-work
-    and genuinely new work.</p>
-    <p>What changed: a Feature may carry a Spec — short, optional, proportional, never mandatory. Separately, a Task's
-    Plan may grow more Steps for foreseen work inside its already-approved scope with no new authorization; work outside
-    that scope is always a new Task or Bug with its own Plan. That line is the operator's, drawn by what was already
-    approved — never the agent's, drawn by convenience. Why this is expected to work better: it removes the repeated
-    re-argument without removing the checkpoint that matters — the moment the operator names a specific agent for a
-    specific slice of work. Date and decision: 29 August 2026, operator RT.</p>
-  </div></details>
-
-  <details class="amend"><summary><span class="d">23 August 2026</span><span class="t">Capture opens to agents.</span></summary><div class="body">
-    <p>The operator, after the create fence stalled three fully-drafted records behind copy-paste ceremony: "this is
-    just creating too many roadblocks." The ruling stands on this document's own line — capture does not authorize
-    work. Agents may now create initiatives, tasks and bugs directly: attributed, Backlog, unranked, and inert until the
-    operator approves a plan — the gate where the conditions they wrote are read before they are armed. What stays the
-    operator's alone: projects and features, plan approval, verdicts, resume, waive, and the order. The honest cost,
-    accepted knowingly: the backlog can now grow without the operator's keystroke — agent opinions accumulate as
-    records, kept legible by attribution and the unranked tail.</p>
-  </div></details>
-
-  <details class="amend"><summary><span class="d">23 August 2026</span><span class="t">States are states, not commands.</span></summary><div class="body">
-    <p>The operator: "Authorize feels more like an action rather than a state." The lifecycle labels the record shows
-    were renamed — Authorize became <strong>Backlog</strong>, Execute became <strong>In Progress</strong>, Verdict became
-    <strong>Awaiting Verdict</strong> — because a verb in a state column reads as an order, and the worst offender read as
-    an order to the operator. The phase names keep their verbs: phases are acts, states are conditions, and the two had
-    been sharing words they should not share. Landed as one change across the stored values, the code gates, both
-    agent surfaces, the screens and these documents, because a record that says one word while the screen says another
-    is a record-versus-report defect of our own making.</p>
-  </div></details>
-
-  <details class="amend"><summary><span class="d">21 August 2026</span><span class="t">The boundaries name the procedures.</span></summary><div class="body">
-    <p>Observed problem: the operator asked where a plan says which skill to use, and nothing did — the anatomy named
-    files but not the skills, house patterns or rituals the work would follow. The best proposal on record did it by
-    instinct ("this is the house style, not a new invention"), which is exactly the kind of instinct that should be a
-    requirement instead. Part four of the anatomy now demands the procedures by name, and departures from one argued
-    like any other design decision.</p>
-  </div></details>
-
-  <details class="amend"><summary><span class="d">20 August 2026</span><span class="t">Five changes, after two days of lived use.</span></summary><div class="body">
-    <p>Proposed by the agent in a review of this document against two days of lived use, and carried in the decision by
-    which operator RT made this file the single source of the operating model:</p>
-    <p>1. <em>The activity ledger and AI investment sections stopped claiming automatic tracking.</em> Across the sixteen
-    activities ever recorded, every one was self-reported, every usage Unknown, and a dollar cost was calculated zero
-    times — the sections described a system that has never existed. Naming the precondition marks what must change
-    before the economics become real instead of letting a reader build on a falsehood.</p>
-    <p>2. <em>"The process as its own client" joined the rejected practices.</em> The one day this process governed its own
-    development produced fifteen operator decisions, nearly all about the tool, and ended with the operator close to
-    abandoning it. The model survived by finding a real client; the list now says so before anyone repeats the mistake.</p>
-    <p>3. <em>One question, one recommendation.</em> Decisions arrived as three- and four-option menus, and their
-    accumulated weight was the other half of why a sound process felt unbearable.</p>
-    <p>4. <em>An Initiative's outcome names who can do what, and why.</em> The operator called Initiatives too difficult
-    to understand. The readable ones already followed this shape; nothing required it, so the imported ones did not.</p>
-    <p>5. <em>The anatomy of a proposal.</em> Shape listed nouns — problem, boundary, risks — and the operator supplied a
-    real proposal as the actual bar. Nothing in this document captured what makes such a document decidable, so the
-    anatomy is now distilled from a proposal that worked rather than left to be rediscovered.</p>
-  </div></details>
-
-  <details class="amend"><summary><span class="d">19 August 2026</span><span class="t">What Accept does not mean.</span></summary><div class="body">
-    <p>Observed problem: the operator asked how this process tracks releases and it does not, in any document or
-    record. What changes: the lifecycle no longer implies that Accept is the end of the story. Why this is expected to
-    work better: naming the limit stops the model claiming a completeness it does not have, and marks the point at
-    which it must be designed rather than assumed. Date and decision: 19 August 2026, operator RT, who directed that the
-    gap be recorded now and left unbuilt until there is something to release.</p>
-  </div></details>
-
-  <div class="door">
-    <h3>Propose an amendment</h3>
-    <p>The same rule applies to people: <strong>anyone can propose a change, I decide, and the log records what
-    happened.</strong> If you disagree with a principle, or you work this way and want to say so, open an issue or
-    a pull request against <a href="https://github.com/raguvindtharanitharan/operatorled.org">the public repository</a>, or write
-    to me through <a href="https://raguvind.com">raguvind.com</a>. Changes that are accepted show up as dated entries in
-    the log above, with the problem that prompted them.</p>
+<div class="talk" id="talk" data-talk hidden>
+  <h2>What do you think?</h2>
+  <p class="lede">Agree, disagree, or tell me your version of the problem. Comments are private: I read every one, and
+  nothing is published.</p>
+  <form data-comment-form>
+    <textarea name="text" maxlength="4000" required aria-label="Your comment" placeholder="Where does working with coding agents hurt for you?"></textarea>
+    <div class="field-row">
+      <input type="email" name="email" autocomplete="email" aria-label="Email, optional" placeholder="Email, optional, if you'd like a reply">
+      <button type="submit" class="send">Send</button>
+    </div>
+    <p class="fine">Your email is used only to reply, and never shared.</p>
+    <p class="status" role="status" data-comment-status></p>
+  </form>
+  <div class="support" data-support hidden>
+    <button type="button" class="star" data-support-button>★ I support this<span class="n" data-support-count></span></button>
+    <p class="support-hint">One click. No sign-up.</p>
   </div>
-</section>
+</div>
 
 </main>
+<div id="ts"></div>
 
 <footer><div class="wrap">
-  <p><strong class="serif" style="color:var(--ink)">Manifesto for Operator-Led Software Development</strong> · version 1.0 · published 7 September 2026 · last revised 25 September 2026</p>
-  <p>Proposed and authored by Raguvind Tharanitharan · <a href="https://raguvind.com">raguvind.com</a>. First written 19 August 2026.</p>
+  <p><strong class="serif" style="color:var(--ink)">Manifesto for Operator-Led Software Development</strong> · version 1.0 · published 7 September 2026 · last revised 12 December 2026</p>
+  <p>Proposed and authored by Raguvind Tharanitharan · <a href="https://raguvind.com">raguvind.com</a>. First written 19 August 2026, while running two real projects.
+  The term <strong>Operator-Led Software Development</strong> is coined in this document.</p>
+  <p>This is a governing document, not scripture: anyone can propose a change, I decide, and <a href="/amendments">the amendment log</a> records what happened, with the problem that prompted each change (21 entries, the latest on 12 December 2026). To propose one, open an issue or a pull request on <a href="https://github.com/raguvindtharanitharan/operatorled.org">the public repository</a>, or <a href="#talk">tell me what you think</a>.</p>
   <p>This document may be freely copied in any form, in whole or in part, with attribution to its author and this address.
   Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 (CC BY 4.0)</a>.</p>
 </div></footer>
 
 <script>
-  /* Printing: a closed <details> hides its content whatever the stylesheet says, so open every amendment for the
-     print run and close again afterwards the ones the reader had not opened. */
-  window.addEventListener('beforeprint', () => {
-    document.querySelectorAll('details.amend:not([open])').forEach(d => { d.open = true; d.dataset.printOpened = ''; });
-  });
-  window.addEventListener('afterprint', () => {
-    document.querySelectorAll('details.amend[data-print-opened]').forEach(d => { d.open = false; delete d.dataset.printOpened; });
-  });
   /* Narrow screens: the Contents button shows and hides the section links; picking one closes the panel. */
   const bar = document.querySelector('.bar'), contents = document.querySelector('.contents');
   contents.addEventListener('click', () => {
@@ -1029,6 +490,112 @@
       navigator.clipboard.writeText(url).then(() => show('copied'), () => show('failed'));
     });
   });
+
+  /* Support and comments. Nothing shows until /api/support answers, so a copy opened from disk, or a visit while the
+     API is down, shows the manifesto alone. One support per browser, remembered in this browser only: no cookies. */
+  (() => {
+    const KEY = 'olsd-support';
+    const track = name => { try { window.umami && window.umami.track(name); } catch (e) {} };
+    const params = new URLSearchParams(location.search);
+    let source = params.get('utm_source') || params.get('ref') || '';
+    if (!source && document.referrer) {
+      try { const host = new URL(document.referrer).hostname; if (host !== location.hostname) source = host; } catch (e) {}
+    }
+    let mine = null;
+    try { mine = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
+    const remember = () => { try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch (e) {} };
+
+    let sitekey = null, widget = null, pending = null;
+    const spamCheck = () => new Promise((resolve, reject) => {
+      if (!window.turnstile || !sitekey) { reject(new Error('The spam check has not loaded yet. Please try again in a moment.')); return; }
+      pending = { resolve, reject };
+      if (widget === null) {
+        widget = window.turnstile.render('#ts', {
+          sitekey, execution: 'execute', appearance: 'interaction-only',
+          callback: t => { if (pending) { pending.resolve(t); pending = null; } },
+          'error-callback': () => { if (pending) { pending.reject(new Error('The spam check failed. Please try again.')); pending = null; } },
+        });
+      } else {
+        window.turnstile.reset(widget);
+      }
+      window.turnstile.execute(widget);
+    });
+    const send = async (method, url, body) => {
+      const reply = await fetch(url, { method, headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
+      const data = await reply.json().catch(() => ({}));
+      if (!reply.ok) throw new Error(data.error || 'Something went wrong. Please try again.');
+      return data;
+    };
+
+    const blocks = [...document.querySelectorAll('[data-support]')];
+    const showCount = n => blocks.forEach(b => { b.querySelector('[data-support-count]').textContent = String(n); });
+    const markSupported = () => blocks.forEach(b => {
+      const button = b.querySelector('[data-support-button]');
+      button.disabled = true;
+      button.firstChild.textContent = '★ You support this';
+      b.querySelector('.support-hint').textContent = 'Thank you.';
+    });
+
+    const followUp = block => {
+      if (!mine || mine.email || block.querySelector('.followup')) return;
+      const form = document.createElement('form');
+      form.className = 'followup';
+      form.innerHTML = '<p><strong>Thanks, you’re counted.</strong> Want to try working this way on your own project? Leave your email.</p>'
+        + '<div class="field-row"><input type="email" required autocomplete="email" aria-label="Email" placeholder="you@example.com">'
+        + '<button type="submit" class="send">Send</button></div>'
+        + '<p class="fine">Used once, to follow up. Never shared.</p><p class="status" role="status"></p>';
+      const status = form.querySelector('.status'), button = form.querySelector('.send'), input = form.querySelector('input');
+      form.addEventListener('submit', async e => {
+        e.preventDefault();
+        button.disabled = true; status.textContent = 'Sending…';
+        try {
+          await send('PATCH', '/api/support', { id: mine.id, token: mine.token, email: input.value });
+          mine.email = true; remember(); track('support-email');
+          form.innerHTML = '<p><strong>Thank you.</strong> I’ll be in touch, once.</p>';
+        } catch (err) { status.textContent = err.message; button.disabled = false; }
+      });
+      block.appendChild(form);
+      input.focus();
+    };
+
+    blocks.forEach(block => block.querySelector('[data-support-button]').addEventListener('click', async () => {
+      if (mine) return;
+      const button = block.querySelector('[data-support-button]'), hint = block.querySelector('.support-hint');
+      button.disabled = true; hint.textContent = 'Counting…';
+      try {
+        const data = await send('POST', '/api/support', { turnstile: await spamCheck(), source });
+        mine = { id: data.id, token: data.token, email: false }; remember(); track('support');
+        showCount(data.count); markSupported(); followUp(block);
+      } catch (err) { hint.textContent = err.message; button.disabled = false; }
+    }));
+
+    const commentForm = document.querySelector('[data-comment-form]');
+    commentForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const status = commentForm.querySelector('[data-comment-status]'), button = commentForm.querySelector('.send');
+      button.disabled = true; status.textContent = 'Sending…';
+      try {
+        await send('POST', '/api/comment', {
+          text: commentForm.elements.text.value, email: commentForm.elements.email.value, turnstile: await spamCheck(), source,
+        });
+        track('comment'); commentForm.reset(); status.textContent = 'Thank you. I read every one.';
+      } catch (err) { status.textContent = err.message; }
+      button.disabled = false;
+    });
+
+    fetch('/api/support').then(r => r.ok ? r.json() : Promise.reject()).then(data => {
+      if (!data.sitekey) return;
+      sitekey = data.sitekey;
+      showCount(data.count);
+      blocks.forEach(b => { b.hidden = false; });
+      document.querySelectorAll('[data-talk],[data-talk-link]').forEach(el => { el.hidden = false; });
+      if (mine) markSupported();
+      const script = document.createElement('script');
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.async = true;
+      document.head.appendChild(script);
+    }).catch(() => {});
+  })();
 </script>
 </body>
 </html>

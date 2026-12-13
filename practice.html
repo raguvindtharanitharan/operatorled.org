@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The practice · Operator-Led Software Development</title>
+<link rel="canonical" href="https://operatorled.org/practice">
+<meta property="og:url" content="https://operatorled.org/practice">
+<meta name="description" content="One complete way to practise Operator-Led Software Development: the structure of work, the states a record shows, the anatomy of a proposal, and two ledgers.">
+<meta property="og:title" content="The practice · Operator-Led Software Development">
+<meta property="og:description" content="One complete way to practise Operator-Led Software Development. Use it whole, or keep your own tools and meet the records the method requires.">
+<meta property="og:image" content="https://operatorled.org/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Operator-Led Software Development: coding agents now do more than anyone can follow.">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article">
+<script defer src="https://cloud.umami.is/script.js" data-website-id="959ef6c4-f952-4701-8b99-b215f831883c"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Poppins:ital,wght@0,400;0,500;0,600;1,400&display=swap"></noscript>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+  <a class="brand" href="/">Operator-Led</a>
+  <nav class="links" id="sections" aria-label="Sections">
+    <a href="/">The manifesto</a><span class="sep" aria-hidden="true">|</span><a href="#structure">Structure of work</a><span class="sep" aria-hidden="true">|</span><a href="#states">Record states</a><span class="sep" aria-hidden="true">|</span><a href="#anatomy">Proposals</a><span class="sep" aria-hidden="true">|</span><a href="#ledgers">Ledgers</a>
+  </nav>
+  <button type="button" class="contents" aria-expanded="false" aria-controls="sections">Contents</button>
+</div></div>
+
+<main class="wrap" id="top">
+
+<header class="hero">
+  <p class="kicker">Operator-Led Software Development</p>
+  <h1>The practice</h1>
+  <h2 class="question">One complete way to practise the method.</h2>
+  <p class="problem">Use it whole, or keep your own tools and meet the records the method requires.</p>
+  <p class="pull">The <a href="/">manifesto</a> says what Operator-Led Software Development is and what it values. This page
+  says how one team keeps its records: a structure of work, the states a record shows, the anatomy of a proposal, and
+  two ledgers. Nothing here adds a principle. If your team already tracks work in another tool, you need only what the
+  method requires: the approved Plan, what was done under it, the evidence, the operator's verdict, and the decisions
+  that changed course.</p>
+  <div class="byline">
+    <span>By <b>Raguvind Tharanitharan</b> · <a href="https://raguvind.com">raguvind.com</a></span>
+    <span>Part of the manifesto, version 1.0 · last revised <b>12 December 2026</b></span>
+  </div>
+</header>
+
+<section id="structure">
+  <h2>The structure of work</h2>
+  <p>Every meaningful item leads upward to the intent it serves. Product purpose, the reason the product exists, is
+  context a project may record; it is not a level of this structure. The method begins when purpose becomes a concrete
+  product outcome worth pursuing. The structure is Feature → Story → Task and Bug; a Spec is an optional design
+  record attached to a Feature, not a level of its own.</p>
+  <dl class="tree breakout">
+    <div class="feature"><dt>Feature</dt><dd>A product-level outcome worth pursuing, stated with a clear goal, why it matters, and a way to recognize success. Its state is derived from the work below it, and that work exists to advance the outcome.</dd></div>
+    <div class="spec"><dt>Spec <span style="font-size:.75rem;color:var(--muted);font-family:'Poppins',sans-serif">optional artifact</span></dt><dd>A short design record attached to a Feature when important decisions need to survive across multiple Stories. It carries no authority on its own. Once the operator freezes it, changing it requires a visible amendment.</dd></div>
+    <div class="initiative"><dt>Story</dt><dd>A bounded, verifiable outcome that advances one Feature, and the unit the operator authorizes and accepts. User-facing or technical, it states what becomes true when it is done, not how; it defines what it includes, what it excludes, and the conditions the operator will judge its evidence against. Delivered through an operator-approved Plan, one approved and current at a time; rejected and superseded Plans keep their history. Not a change, and not sized by a sprint: as large as one decision to authorize, never estimated in points.</dd></div>
+    <div class="task"><dt>Task</dt><dd>Bounded work with a stated expected result. Work outside the approved scope becomes a new Task, not an extra step slipped into the current one.</dd></div>
+    <div class="bug"><dt>Bug</dt><dd>A record that the software did something other than what was intended. Bugs keep their own history, because they show where both the product and the process are going wrong.</dd></div>
+  </dl>
+</section>
+
+<section id="states">
+  <h2>The record states</h2>
+  <p class="lede">Work moves through the seven phases of <a href="/#loop">the loop</a>. The record shows where it stands with
+  one of four states. The label describes a condition. It is not an instruction to the operator.</p>
+  <dl class="states">
+    <dt>Backlog <span class="st">from Capture until Authorize</span></dt><dd>Captured, but not yet authorized: nothing has
+    been approved, and no lease exists.</dd>
+    <dt>In Progress <span class="st">Execute</span></dt><dd>Executing under a lease.</dd>
+    <dt>Awaiting Verdict <span class="st">Prove</span></dt><dd>A submitted result puts the record in Awaiting Verdict; the
+    judgment that follows is the operator's alone.</dd>
+    <dt>Needs Revision <span class="st">after a rejection at Accept</span></dt><dd>Rejected work has been authorized, done
+    and found wanting, and the state says so. It is not Backlog. It holds until a new Plan is approved, when the work is
+    In Progress again.</dd>
+  </dl>
+</section>
+
+<section id="anatomy">
+  <h2>The anatomy of a proposal</h2>
+  <p>Shape produces a document, not a form. Its parts, in the order a reader meets them. The last three are written
+  during and after the build. The depth of a proposal should match the scope and risk of the work. The obligation is
+  to make the decision possible, not to fill every heading.</p>
+  <ol class="anatomy">
+    <li><b>In plain words</b>, before any detail: a story a non-technical reader can follow.</li>
+    <li><b>Measurements taken today</b>, at a named commit, not impressions.</li>
+    <li><b>The one idea this turns on</b>, argued against the alternative it beat.</li>
+    <li><b>The boundaries, decided</b>, including the procedures the work will follow, by name.</li>
+    <li><b>Deliberately not changed</b>, with the reason each thing stays as it is.</li>
+    <li><b>Where the framing is wrong</b>: the proposal pushes back on itself first.</li>
+    <li><b>How success is proven</b>, with checks that can actually fail.</li>
+    <li class="later"><b>What the build found</b>: discoveries and corrections, left visible.</li>
+    <li class="later"><b>Done when, as it finished</b>: gates that were not met are marked, not passed over.</li>
+    <li class="later"><b>What this does not fix</b>: the limit, stated plainly.</li>
+  </ol>
+  <p>Two rules go with it. <strong>The contract freezes but the document lives</strong>: approval fixes the scope,
+  boundaries, and acceptance conditions. The Plan may accumulate implementation notes, discoveries, and evidence.
+  Changing the approved contract requires a new operator Decision, and the authorized change is recorded in the Plan.
+  Acceptance is judged against the approved contract, including any authorized amendments. <strong>A proposal earns
+  trust through evidence, not formatting.</strong> Numbers taken from a real commit, a correction left visible, a gate
+  marked as not met: those are what make it trustworthy.</p>
+</section>
+
+<section id="ledgers">
+  <h2>Two ledgers beside the work</h2>
+  <p>The work hierarchy records what is being done and why. Two append-only ledgers record what happened around it.
+  The <strong>activity ledger</strong> records each agent activity: who acted, under which Plan, when it began and
+  ended, how it ended, its known cost, and the evidence it produced&mdash;or why it produced none. The
+  <strong>decision ledger</strong> records every decision that changed direction, scope, authority, priority, or
+  accepted risk, together with the question, the options, the operator's choice and reason, and what it affected.</p>
+  <p>The method requires these records, not a particular way of collecting them. A cost that is not known stays
+  unknown rather than becoming zero. Failed attempts, rework, uncertainty, and cost remain visible because hiding
+  them would make the record less truthful than the work.</p>
+</section>
+
+<section id="vocabulary">
+  <h2>The vocabulary of the practice</h2>
+  <p class="lede">The method's own terms are in <a href="/#vocabulary">the manifesto's vocabulary</a>. These two belong
+  to the practice.</p>
+  <dl class="vocab breakout">
+    <div><dt>Backlog · In Progress · Awaiting Verdict · Needs Revision</dt><dd>The four record states a work item shows: captured with nothing authorized; executing under a lease; submitted and awaiting the operator; rejected and waiting for a new Plan.</dd></div>
+    <div><dt>Feature · Story · Task · Bug</dt><dd>The structure of work, top to bottom — every item leading upward to the intent it serves. A Feature may also carry an optional Spec when design decisions need to survive across multiple Stories.</dd></div>
+  </dl>
+  <p class="tell">Changes to this page are recorded in <a href="/amendments">the amendment log</a>, under the
+  same rule.</p>
+</section>
+
+</main>
+
+<footer><div class="wrap">
+  <p><strong class="serif" style="color:var(--ink)">The practice</strong> · part of the <a href="/">Manifesto for Operator-Led Software Development</a> · version 1.0 · last revised 12 December 2026</p>
+  <p>Proposed and authored by Raguvind Tharanitharan · <a href="https://raguvind.com">raguvind.com</a>.</p>
+  <p>Changes to this page and the manifesto are recorded in <a href="/amendments">the amendment log</a>.</p>
+  <p>This document may be freely copied in any form, in whole or in part, with attribution to its author and this address.
+  Licensed under <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">Creative Commons Attribution 4.0 (CC BY 4.0)</a>.</p>
+</div></footer>
+
+<script>
+  /* Narrow screens: the Contents button shows and hides the section links; picking one closes the panel. */
+  const bar = document.querySelector('.bar'), contents = document.querySelector('.contents');
+  contents.addEventListener('click', () => {
+    contents.setAttribute('aria-expanded', String(bar.classList.toggle('open')));
+  });
+  document.querySelectorAll('.links a').forEach(a => a.addEventListener('click', () => {
+    bar.classList.remove('open'); contents.setAttribute('aria-expanded', 'false');
+  }));
+</script>
+</body>
+</html>
