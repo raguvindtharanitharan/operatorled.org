@@ -540,15 +540,15 @@
     const markSupported = () => blocks.forEach(b => {
       const button = b.querySelector('[data-support-button]');
       button.disabled = true;
-      button.firstChild.textContent = '★ You support this';
-      b.querySelector('.support-hint').textContent = 'Thank you.';
+      button.firstChild.textContent = '★ Thank you';
+      b.querySelector('.support-hint').textContent = '';
     });
 
     const followUp = block => {
       if (!mine || mine.email || block.querySelector('.followup')) return;
       const form = document.createElement('form');
       form.className = 'followup';
-      form.innerHTML = '<p><strong>Thanks, you’re counted.</strong> On GitHub? <a href="https://github.com/raguvindtharanitharan/operatorled.org" target="_blank" rel="noopener" data-gh-after>Star the manifesto there</a> too, so other developers find it.</p>'
+      form.innerHTML = '<p><strong>You’re counted.</strong> On GitHub? <a href="https://github.com/raguvindtharanitharan/operatorled.org" target="_blank" rel="noopener" data-gh-after>Star the manifesto there</a> too, so other developers find it.</p>'
         + '<p>Want to try working this way on your own project? Leave your email.</p>'
         + '<div class="field-row"><input type="email" required autocomplete="email" aria-label="Email" placeholder="you@example.com">'
         + '<button type="submit" class="send">Send</button></div>'
