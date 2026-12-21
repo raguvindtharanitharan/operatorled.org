@@ -1,14 +1,25 @@
 # Manifesto for Operator-Led Software Development
 
-This repository is the public home of **[operatorled.org](https://operatorled.org)**: the manifesto
-that defines Operator-Led Software Development and coins the term.
+**Coding agents now do more than anyone can follow. Review alone can no longer keep a person in control.**
 
 > Operator-Led Software Development is a way of building software in which a human operator sets
 > intent, grants bounded authority to AI agents, judges the evidence, and accepts the outcome. AI
 > agents may do the work, but the operator remains accountable for every change that is accepted into
 > the codebase. Nothing closes without the operator's verdict.
 
-The manifesto is `index.html`; the practice, one complete way to run the method, is `practice.html`; the amendment log is `amendments.html`. All three use
+**[Read the manifesto at operatorled.org](https://operatorled.org)** (or here, in
+[manifesto.md](manifesto.md)): nine values, thirteen principles, and the loop every piece of work
+goes through. [The practice](practice.md) is one complete way to run it; [the amendment
+log](amendments.md) records every change and why.
+
+**If it matches how you want to work with agents, star this repository.** It is how other developers
+find the idea. Disagree with something? Open an issue, or use the comment box on the site.
+
+By [Raguvind Tharanitharan](https://raguvind.com). Free to copy and adapt under CC BY 4.0.
+
+## Maintaining the site
+
+This repository is also the site itself. The manifesto is `index.html`; the practice, one complete way to run the method, is `practice.html`; the amendment log is `amendments.html`. All three use
 `style.css`, with `robots.txt`, `sitemap.xml`, and `404.html` supporting
 crawling and missing-page handling. No build step and no framework. Two small API routes back the
 support button and the comment box (see "Support and comments" below). Umami Cloud measures
@@ -67,12 +78,21 @@ npx wrangler@4 pages dev --port 8788 --ip 127.0.0.1             # then open http
 ```
 
 `.dev.vars` (ignored by git, never deployed) holds Cloudflare's published Turnstile test keys, which
-always pass. Deploy only by pushing to `main`; a direct `wrangler pages deploy` from a laptop would
-upload `.dev.vars` too.
+always pass, and `TURNSTILE_HOSTNAMES=example.com`, the host those test keys report.
+
+**Deploy only by pushing to `main`. Never run `wrangler pages deploy`.** The whole repository folder is
+the site, so a deploy from a laptop would upload and serve `.dev.vars` and `.wrangler/` (the local
+database) as well. A push deploys only what git holds.
+
+**Security:**
+- `_headers` sets the security headers for every static file.
+- The spam check is accepted only from the websites in `TURNSTILE_HOSTNAMES`.
+- Request bodies are capped at 16 KB.
+- Every query uses placeholders.
 
 **Going live, once:** create the database (`npx wrangler@4 d1 create olsd`) and put its id in
 `wrangler.toml`; apply `db/schema.sql` with `--remote`; create a Turnstile widget (invisible) for
-operatorled.org, put its site key in `wrangler.toml` under `[vars]`, and add its secret as
+operatorled.org and www, put its site key in `wrangler.toml` under `[vars]`, and add its secret as
 `TURNSTILE_SECRET` in the Pages project's settings.
 
 **Reading what came in:** `npx wrangler@4 d1 execute olsd --remote --command "SELECT ..."`.

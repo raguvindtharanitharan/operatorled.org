@@ -5,13 +5,15 @@ pages_build_output_dir = "."
 compatibility_date = "2026-12-01"
 
 # The support button and the comment box store their rows here (see db/schema.sql).
-# database_id is filled in once the live database is created; until then this only works locally.
+# The live database, created 20 December 2026 (region: western North America).
 [[d1_databases]]
 binding = "DB"
 database_name = "olsd"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "c2daf489-c3d0-4b78-bef0-fbb9b97c06aa"
 
 [vars]
 # Turnstile's public site key (not a secret). Locally, .dev.vars overrides it with Cloudflare's test key.
-TURNSTILE_SITEKEY = ""
+TURNSTILE_SITEKEY = "0x4AAAAAAG6Em50no_sG2Y1k"
+# The websites a spam-check pass is accepted from. Locally, .dev.vars overrides it with the test keys' host.
+TURNSTILE_HOSTNAMES = "operatorled.org,www.operatorled.org"
 # TURNSTILE_SECRET is a secret: set it in the Cloudflare dashboard, never here.

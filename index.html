@@ -78,6 +78,7 @@
   <div class="support" data-support hidden>
     <button type="button" class="star" data-support-button>★ I support this<span class="n" data-support-count></span></button>
     <p class="support-hint">One click. No sign-up.</p>
+    <a class="gh" data-gh href="https://github.com/raguvindtharanitharan/operatorled.org" target="_blank" rel="noopener">Star on GitHub<span class="n" data-gh-count hidden></span></a>
   </div>
 </header>
 
@@ -453,6 +454,7 @@
   <div class="support" data-support hidden>
     <button type="button" class="star" data-support-button>★ I support this<span class="n" data-support-count></span></button>
     <p class="support-hint">One click. No sign-up.</p>
+    <a class="gh" data-gh href="https://github.com/raguvindtharanitharan/operatorled.org" target="_blank" rel="noopener">Star on GitHub<span class="n" data-gh-count hidden></span></a>
   </div>
 </div>
 
@@ -529,6 +531,10 @@
 
     const blocks = [...document.querySelectorAll('[data-support]')];
     const showCount = n => blocks.forEach(b => { b.querySelector('[data-support-count]').textContent = String(n); });
+    /* GitHub stars: the number shows from ten upward; below that the link says only "Star on GitHub". */
+    const showStars = n => { if (!Number.isInteger(n) || n < 10) return;
+      document.querySelectorAll('[data-gh-count]').forEach(el => { el.textContent = String(n); el.hidden = false; }); };
+    document.querySelectorAll('[data-gh]').forEach(a => a.addEventListener('click', () => track('github-star')));
     const markSupported = () => blocks.forEach(b => {
       const button = b.querySelector('[data-support-button]');
       button.disabled = true;
@@ -540,11 +546,13 @@
       if (!mine || mine.email || block.querySelector('.followup')) return;
       const form = document.createElement('form');
       form.className = 'followup';
-      form.innerHTML = '<p><strong>Thanks, you’re counted.</strong> Want to try working this way on your own project? Leave your email.</p>'
+      form.innerHTML = '<p><strong>Thanks, you’re counted.</strong> On GitHub? <a href="https://github.com/raguvindtharanitharan/operatorled.org" target="_blank" rel="noopener" data-gh-after>Star the manifesto there</a> too, so other developers find it.</p>'
+        + '<p>Want to try working this way on your own project? Leave your email.</p>'
         + '<div class="field-row"><input type="email" required autocomplete="email" aria-label="Email" placeholder="you@example.com">'
         + '<button type="submit" class="send">Send</button></div>'
         + '<p class="fine">Used once, to follow up. Never shared.</p><p class="status" role="status"></p>';
       const status = form.querySelector('.status'), button = form.querySelector('.send'), input = form.querySelector('input');
+      form.querySelector('[data-gh-after]').addEventListener('click', () => track('github-star-after-support'));
       form.addEventListener('submit', async e => {
         e.preventDefault();
         button.disabled = true; status.textContent = 'Sending…';
@@ -586,7 +594,7 @@
     fetch('/api/support').then(r => r.ok ? r.json() : Promise.reject()).then(data => {
       if (!data.sitekey) return;
       sitekey = data.sitekey;
-      showCount(data.count);
+      showCount(data.count); showStars(data.stars);
       blocks.forEach(b => { b.hidden = false; });
       document.querySelectorAll('[data-talk],[data-talk-link]').forEach(el => { el.hidden = false; });
       if (mine) markSupported();
