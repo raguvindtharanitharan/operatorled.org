@@ -213,6 +213,8 @@ footer .serif{font-weight:500}
 .gh:hover{color:var(--ink);border-color:var(--muted)}
 .gh .n{margin-left:.5rem;padding-left:.6rem;border-left:1px solid var(--rule)}
 .support-hint{margin:0;font-size:.8rem;color:var(--muted)}
+.support-hint:empty{display:none}
+.star .n[hidden]{display:none}
 .followup{flex-basis:100%;margin:.3rem 0 0;padding:.9rem 1.1rem;background:var(--tint);border-radius:8px;max-width:36rem}
 .followup p{margin:.2rem 0;font-size:.92rem}
 .followup p strong{color:var(--ink)}

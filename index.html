@@ -76,8 +76,8 @@
   </div>
   <p class="story"><a href="https://raguvind.com/writing/faster-than-you-can-follow">Read the incidents that produced this →</a></p>
   <div class="support" data-support hidden>
-    <button type="button" class="star" data-support-button>★ I support this<span class="n" data-support-count></span></button>
-    <p class="support-hint">One click. No sign-up.</p>
+    <button type="button" class="star" data-support-button>★ I support this<span class="n" data-support-count hidden></span></button>
+    <p class="support-hint" role="status"></p>
     <a class="gh" data-gh href="https://github.com/raguvindtharanitharan/operatorled.org" target="_blank" rel="noopener">Star on GitHub<span class="n" data-gh-count hidden></span></a>
   </div>
 </header>
@@ -452,8 +452,8 @@
     <p class="status" role="status" data-comment-status></p>
   </form>
   <div class="support" data-support hidden>
-    <button type="button" class="star" data-support-button>★ I support this<span class="n" data-support-count></span></button>
-    <p class="support-hint">One click. No sign-up.</p>
+    <button type="button" class="star" data-support-button>★ I support this<span class="n" data-support-count hidden></span></button>
+    <p class="support-hint" role="status"></p>
     <a class="gh" data-gh href="https://github.com/raguvindtharanitharan/operatorled.org" target="_blank" rel="noopener">Star on GitHub<span class="n" data-gh-count hidden></span></a>
   </div>
 </div>
@@ -530,8 +530,10 @@
     };
 
     const blocks = [...document.querySelectorAll('[data-support]')];
-    const showCount = n => blocks.forEach(b => { b.querySelector('[data-support-count]').textContent = String(n); });
-    /* GitHub stars: the number shows from ten upward; below that the link says only "Star on GitHub". */
+    /* Supports and GitHub stars alike: the number shows from ten upward; below that, only the words. */
+    const showCount = n => blocks.forEach(b => { const el = b.querySelector('[data-support-count]');
+      if (!Number.isInteger(n) || n < 10) { el.hidden = true; return; }
+      el.textContent = String(n); el.hidden = false; });
     const showStars = n => { if (!Number.isInteger(n) || n < 10) return;
       document.querySelectorAll('[data-gh-count]').forEach(el => { el.textContent = String(n); el.hidden = false; }); };
     document.querySelectorAll('[data-gh]').forEach(a => a.addEventListener('click', () => track('github-star')));
