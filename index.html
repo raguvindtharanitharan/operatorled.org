@@ -507,20 +507,24 @@
     try { mine = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
     const remember = () => { try { localStorage.setItem(KEY, JSON.stringify(mine)); } catch (e) {} };
 
-    let sitekey = null, widget = null, pending = null;
+    /* The spam check runs in the background as soon as the page has loaded, so its answer is ready before
+       anyone clicks. Each answer is used once; taking it starts the next one. Cloudflare renews an answer
+       that expires. A click that comes before an answer is ready waits for it. */
+    let sitekey = null, widget = null, ready = null, waiting = [];
+    const failWaiting = message => { const w = waiting; waiting = []; w.forEach(p => p.reject(new Error(message))); };
+    const startSpamCheck = () => {
+      widget = window.turnstile.render('#ts', {
+        sitekey, appearance: 'interaction-only', 'refresh-expired': 'auto',
+        callback: t => { const p = waiting.shift(); if (p) { p.resolve(t); window.turnstile.reset(widget); } else ready = t; },
+        'expired-callback': () => { ready = null; },
+        'error-callback': () => { ready = null; failWaiting('The spam check failed. Please try again.'); },
+      });
+    };
+    let loadFailed = false;
     const spamCheck = () => new Promise((resolve, reject) => {
-      if (!window.turnstile || !sitekey) { reject(new Error('The spam check has not loaded yet. Please try again in a moment.')); return; }
-      pending = { resolve, reject };
-      if (widget === null) {
-        widget = window.turnstile.render('#ts', {
-          sitekey, execution: 'execute', appearance: 'interaction-only',
-          callback: t => { if (pending) { pending.resolve(t); pending = null; } },
-          'error-callback': () => { if (pending) { pending.reject(new Error('The spam check failed. Please try again.')); pending = null; } },
-        });
-      } else {
-        window.turnstile.reset(widget);
-      }
-      window.turnstile.execute(widget);
+      if (loadFailed) { reject(new Error('The spam check could not load. Please reload the page.')); return; }
+      if (ready) { const t = ready; ready = null; resolve(t); window.turnstile.reset(widget); return; }
+      waiting.push({ resolve, reject });
     });
     const send = async (method, url, body) => {
       const reply = await fetch(url, { method, headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
@@ -603,6 +607,8 @@
       const script = document.createElement('script');
       script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
       script.async = true;
+      script.onload = startSpamCheck;
+      script.onerror = () => { loadFailed = true; failWaiting('The spam check could not load. Please reload the page.'); };
       document.head.appendChild(script);
     }).catch(() => {});
   })();
